@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry, Baby 🥺</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Caveat:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+  :root {
+    --pink: #f9a8c9;
+    --light-pink: #fde8f0;
+    --cream: #fff8f0;
+    --beige: #f5e6d3;
+    --lavender: #e8d5f5;
+    --brown: #c4956a;
+    --dark-brown: #8b5e3c;
+    --text: #6b3a5a;
+  }
+  html, body { height: 100%; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+  .caveat { font-family: 'Caveat', cursive; }
+
+  /* Floating animations */
+  @keyframes float1 { 0%,100%{transform:translateY(0) rotate(-5deg);} 50%{transform:translateY(-20px) rotate(5deg);} }
+  @keyframes float2 { 0%,100%{transform:translateY(0) rotate(3deg);} 50%{transform:translateY(-15px) rotate(-3deg);} }
+  @keyframes float3 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-25px);} }
+  @keyframes bounce-btn { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-8px) scale(1.05);} }
+  @keyframes pulse-heart { 0%,100%{transform:scale(1);} 50%{transform:scale(1.2);} }
+  @keyframes typing-dot { 0%,80%,100%{opacity:0;} 40%{opacity:1;} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+  @keyframes shimmer { 0%{background-position:-200% center;} 100%{background-position:200% center;} }
+  @keyframes spin-slow { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  @keyframes pop-in { 0%{transform:scale(0) rotate(-10deg);opacity:0;} 80%{transform:scale(1.1) rotate(2deg);} 100%{transform:scale(1) rotate(0);opacity:1;} }
+  @keyframes slide-no { 0%{left:auto;} 100%{} }
+  @keyframes chat-appear { from{opacity:0;transform:translateX(-30px) scale(0.8);} to{opacity:1;transform:translateX(0) scale(1);} }
+  @keyframes sparkle-spin { 0%{transform:rotate(0deg) scale(1);} 50%{transform:rotate(180deg) scale(1.2);} 100%{transform:rotate(360deg) scale(1);} }
+  @keyframes heart-float { 0%{transform:translateY(0) scale(1);opacity:1;} 100%{transform:translateY(-120px) scale(0.5);opacity:0;} }
+
+  .float-1 { animation: float1 4s ease-in-out infinite; }
+  .float-2 { animation: float2 5s ease-in-out infinite 0.5s; }
+  .float-3 { animation: float3 3.5s ease-in-out infinite 1s; }
+  .bounce-btn { animation: bounce-btn 1.5s ease-in-out infinite; }
+  .pulse-heart { animation: pulse-heart 1.2s ease-in-out infinite; }
+  .spin-slow { animation: spin-slow 8s linear infinite; }
+
+  .typing-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--pink); margin:0 2px; animation: typing-dot 1.4s ease-in-out infinite; }
+  .typing-dot:nth-child(2){ animation-delay:0.2s; }
+  .typing-dot:nth-child(3){ animation-delay:0.4s; }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #fff0f8 0%, #fde8f0 25%, #f0e6ff 50%, #fff0e8 75%, #fde8f0 100%);
+    background-size: 400% 400%;
+    animation: shimmer 8s ease infinite;
+  }
+
+  .section-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(249,168,201,0.3);
+    border-radius: 2rem;
+    box-shadow: 0 8px 32px rgba(249,168,201,0.15), 0 2px 8px rgba(196,149,106,0.08);
+  }
+
+  .chat-bubble-left {
+    background: #fff;
+    border-radius: 18px 18px 18px 4px;
+    border: 1.5px solid rgba(249,168,201,0.4);
+    box-shadow: 0 2px 12px rgba(249,168,201,0.2);
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+  }
+  .chat-bubble-right {
+    background: linear-gradient(135deg, #f9a8c9, #e8b4f5);
+    color: white;
+    border-radius: 18px 18px 4px 18px;
+    box-shadow: 0 2px 12px rgba(249,168,201,0.3);
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .reason-card {
+    background: linear-gradient(135deg, #fff0f8, #f5e6ff);
+    border: 1.5px solid rgba(249,168,201,0.3);
+    border-radius: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .reason-card:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 24px rgba(249,168,201,0.25); }
+  .reason-card.revealed { background: linear-gradient(135deg, #fde8f0, #ede0ff); }
+
+  .photo-frame {
+    border: 6px solid white;
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(249,168,201,0.3), 0 0 0 2px rgba(249,168,201,0.2);
+    transition: transform 0.4s ease;
+  }
+  .photo-frame:hover { transform: scale(1.04) rotate(1deg); }
+
+  .quiz-btn {
+    background: linear-gradient(135deg, #f9a8c9, #d4a0e8);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.6rem 1.8rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(249,168,201,0.35);
+  }
+  .quiz-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 6px 18px rgba(249,168,201,0.45); }
+  .quiz-btn.answered { background: linear-gradient(135deg, #a8f0c8, #7ddbb0); }
+
+  .no-btn {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.68,-0.55,0.27,1.55);
+  }
+
+  .chat-popup {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    z-index: 50;
+    animation: chat-appear 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    max-width: 200px;
+  }
+
+  .floating-el {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .memory-slide { display: none; }
+  .memory-slide.active { display: block; animation: fadeInUp 0.5s ease; }
+
+  /* Sparkle effect */
+  .sparkle { display:inline-block; animation: sparkle-spin 2s ease-in-out infinite; }
+
+  /* WLW SVG illustrations */
+  .couple-svg { filter: drop-shadow(0 4px 12px rgba(249,168,201,0.3)); }
+
+  /* Glow */
+  .glow-pink { box-shadow: 0 0 20px rgba(249,168,201,0.4), 0 0 40px rgba(249,168,201,0.2); }
+
+  /* Scroll reveal */
+  .reveal { opacity:0; transform:translateY(30px); transition: all 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* Hidden surprise */
+  .surprise-content { display:none; animation: pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+  .surprise-content.show { display:block; }
+
+  /* Final happy animation */
+  .happy-hearts { position:fixed; inset:0; pointer-events:none; z-index:100; }
+  .falling-heart {
+    position:absolute;
+    top:-50px;
+    animation: heart-float 3s ease-in forwards;
+    font-size:2rem;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#fde8f0; }
+  ::-webkit-scrollbar-thumb { background:var(--pink); border-radius:3px; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="gradient-bg"><!-- Floating Chat Popups -->
+  <div id="chat-popups" class="fixed bottom-6 left-4 z-50 flex flex-col gap-2 items-start"></div><!-- ===== SECTION 1: LANDING ===== -->
+  <section id="landing" class="min-h-screen flex flex-col items-center justify-center relative px-4 py-16 overflow-hidden"><!-- Floating decorative elements -->
+   <div class="floating-el top-10 left-8 float-1 text-5xl">
+    💕
+   </div>
+   <div class="floating-el top-20 right-12 float-2 text-4xl">
+    ✨
+   </div>
+   <div class="floating-el bottom-24 left-16 float-3 text-3xl">
+    🌸
+   </div>
+   <div class="floating-el top-1/3 right-8 float-1 text-4xl">
+    💫
+   </div>
+   <div class="floating-el bottom-32 right-16 float-2 text-5xl">
+    🩷
+   </div>
+   <div class="floating-el top-16 left-1/3 float-3 text-3xl">
+    ⭐
+   </div><!-- WLW Couple SVG - Holding Hands -->
+   <div class="floating-el top-8 left-1/2 -translate-x-24 float-2 couple-svg">
+    <svg width="90" height="90" viewbox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg"><!-- Girl 1 --> <circle cx="28" cy="18" r="12" fill="#f9c4d8" /> <path d="M16 40 Q28 32 40 40 L42 70 H14 Z" fill="#f9a8c9" /> <path d="M18 18 Q20 8 28 8 Q36 8 38 18" fill="#c4956a" stroke="#c4956a" stroke-width="2" /> <!-- Hair --> <ellipse cx="28" cy="10" rx="12" ry="8" fill="#c4956a" /> <!-- Girl 2 --> <circle cx="62" cy="18" r="12" fill="#f9c4d8" /> <path d="M50 40 Q62 32 74 40 L76 70 H48 Z" fill="#d4a0e8" /> <ellipse cx="62" cy="10" rx="13" ry="9" fill="#8b5e3c" /> <!-- Holding hands --> <path d="M40 55 Q45 52 50 55" stroke="#f9a8c9" stroke-width="3" stroke-linecap="round" /> <!-- Hearts --> <text x="40" y="38" font-size="12" text-anchor="middle">
+      💗
+     </text>
+    </svg>
+   </div><!-- WLW Couple SVG - Hugging -->
+   <div class="floating-el bottom-16 right-1/4 float-1 couple-svg">
+    <svg width="80" height="80" viewbox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="20" r="11" fill="#fac8d8" /> <ellipse cx="32" cy="12" rx="11" ry="7" fill="#e8b4a0" /> <path d="M20 40 Q32 30 44 40 L46 70 H18 Z" fill="#f9a8c9" /> <circle cx="52" cy="22" r="10" fill="#fac8d8" /> <ellipse cx="52" cy="14" rx="12" ry="8" fill="#6b3a5a" /> <path d="M41 42 Q52 33 63 42 L65 70 H38 Z" fill="#e8d5f5" /> <!-- Hug arms --> <path d="M44 45 Q48 42 52 45" stroke="#f9a8c9" stroke-width="2.5" stroke-linecap="round" /> <text x="40" y="30" font-size="10" text-anchor="middle">
+      🥰
+     </text>
+    </svg>
+   </div><!-- Main content -->
+   <div class="text-center z-10 max-w-2xl mx-auto">
+    <div class="text-8xl mb-4 pulse-heart inline-block">
+     🥺
+    </div>
+    <h1 id="main-title" class="caveat text-6xl md:text-8xl font-bold mb-4" style="color:#c4597a; text-shadow:0 4px 20px rgba(249,168,201,0.5);">I'm Sorry, Baby</h1>
+    <p id="main-subtitle" class="text-xl md:text-2xl font-semibold mb-8" style="color:#9b6b8a;">Please bati na tayo huhuhu 😭</p>
+    <div class="mb-10"><!-- Blushing couple SVG -->
+     <svg width="180" height="120" viewbox="0 0 180 120" fill="none" class="mx-auto couple-svg"><!-- Girl 1 sad --> <circle cx="55" cy="45" r="22" fill="#fac8d8" /> <ellipse cx="55" cy="28" rx="22" ry="14" fill="#c4956a" /> <circle cx="48" cy="42" r="3" fill="#333" opacity="0.7" /> <circle cx="62" cy="42" r="3" fill="#333" opacity="0.7" /> <!-- blush --> <ellipse cx="44" cy="50" rx="6" ry="4" fill="#f9a8c9" opacity="0.6" /> <ellipse cx="66" cy="50" rx="6" ry="4" fill="#f9a8c9" opacity="0.6" /> <!-- sad mouth --> <path d="M48 56 Q55 52 62 56" stroke="#c47a8a" stroke-width="2" stroke-linecap="round" fill="none" /> <path d="M35 70 Q55 58 75 70 L78 110 H30 Z" fill="#f9a8c9" /> <!-- tear --> <ellipse cx="45" cy="58" rx="2" ry="3" fill="#a8d8f0" opacity="0.8" /> <!-- Girl 2 sad --> <circle cx="125" cy="45" r="22" fill="#fac8d8" /> <ellipse cx="125" cy="28" rx="24" ry="15" fill="#8b5e3c" /> <circle cx="118" cy="42" r="3" fill="#333" opacity="0.7" /> <circle cx="132" cy="42" r="3" fill="#333" opacity="0.7" /> <ellipse cx="114" cy="50" rx="6" ry="4" fill="#f9a8c9" opacity="0.6" /> <ellipse cx="136" cy="50" rx="6" ry="4" fill="#f9a8c9" opacity="0.6" /> <path d="M118 56 Q125 52 132 56" stroke="#c47a8a" stroke-width="2" stroke-linecap="round" fill="none" /> <path d="M105 70 Q125 58 145 70 L148 110 H100 Z" fill="#d4a0e8" /> <ellipse cx="133" cy="58" rx="2" ry="3" fill="#a8d8f0" opacity="0.8" /> <!-- Hearts between --> <text x="88" y="50" font-size="18" text-anchor="middle">
+       💔
+      </text> <text x="90" y="75" font-size="14" text-anchor="middle">
+       😔
+      </text>
+     </svg>
+    </div><button onclick="scrollToLetter()" class="bounce-btn inline-block px-10 py-4 rounded-full text-xl font-bold text-white cursor-pointer border-none glow-pink" style="background:linear-gradient(135deg,#f9a8c9,#d4a0e8); font-family:'Nunito',sans-serif; box-shadow:0 8px 24px rgba(249,168,201,0.4);"> Click me, baby 💗 </button> <!-- Typing indicator -->
+    <div class="mt-10 flex items-center justify-center gap-2">
+     <div class="section-card px-4 py-2 flex items-center gap-2" style="display:inline-flex;"><span class="text-sm" style="color:#9b6b8a;">baby is typing</span> <span class="typing-dot"></span> <span class="typing-dot"></span> <span class="typing-dot"></span>
+     </div>
+    </div>
+   </div>
+   <!-- ===== BG MUSIC ===== -->
+   <audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicToggle" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full text-xl text-white shadow-lg"
+style="background: linear-gradient(135deg,#f9a8c9,#d4a0e8);">
+  💗
+</button>
+
+  </section><!-- ===== SECTION 2: LETTER ===== -->
+  <section id="letter-section" class="py-16 px-4">
+   <div class="max-w-2xl mx-auto">
+    <div class="section-card p-6 md:p-10 reveal">
+     <h2 class="caveat text-4xl font-bold text-center mb-8" style="color:#c4597a;">💌@ryyfrncsc</h2><!-- iMessage style chat -->
+     <div id="letter-chat" class="flex flex-col gap-4 max-w-sm mx-auto"><!-- Messages will appear one by one -->
+      <div class="chat-bubble-right self-end p-3 max-w-xs text-sm font-semibold" style="animation-delay:0.2s;">
+       Baby… 🥺
+      </div>
+      <div class="chat-bubble-right self-end p-3 max-w-xs text-sm font-semibold" style="animation-delay:0.7s;">
+       I'm really sorry… 😔
+      </div>
+      <div class="chat-bubble-right self-end p-3 max-w-xs text-sm font-semibold" style="animation-delay:1.2s;">
+       I know I have a kasalanan, and I hate that I made you feel that way.
+      </div>
+      <div class="chat-bubble-right self-end p-3 max-w-xs text-sm font-semibold" style="animation-delay:1.9s;">
+       I hope you know that you're my only baby. ☹️
+      </div>
+      <div class="chat-bubble-right self-end p-3 max-w-xs text-sm font-semibold" style="animation-delay:2.6s;">
+       You mean so much to me. No one else can be as special as you.
+      </div>
+      <div class="chat-bubble-right self-end p-3 max-w-xs text-sm font-semibold" style="animation-delay:3.3s;">
+       I hope this little effort can make u smile… 🥺
+      </div>
+      <div class="chat-bubble-right self-end p-3 max-w-xs text-sm font-semibold" style="animation-delay:4s;">
+       I love you so much, baby 💗
+      </div><!-- Reaction stickers -->
+      <div class="flex gap-3 justify-center mt-4" style="animation: fadeInUp 0.5s ease 4.5s forwards; opacity:0;">
+       <div class="text-center">
+        <div class="text-4xl">
+         😢
+        </div>
+        <div class="text-xs mt-1" style="color:#9b6b8a;">
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-4xl">
+         🥺
+        </div>
+        <div class="text-xs mt-1" style="color:#9b6b8a;">
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-4xl">
+         🤗
+        </div>
+        <div class="text-xs mt-1" style="color:#9b6b8a;">
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- ===== SECTION 3: PHOTO ===== -->
+  <section id="photo-section" class="py-16 px-4">
+   <div class="max-w-lg mx-auto text-center reveal">
+    <h2 class="caveat text-4xl font-bold mb-8" style="color:#c4597a;">📸 Baby, look at me...</h2>
+    <div class="relative inline-block"><!-- Floating hearts around photo -->
+     <div class="absolute -top-4 -left-4 text-2xl float-1">
+      💕
+     </div>
+     <div class="absolute -top-6 -right-2 text-xl float-2">
+      ✨
+     </div>
+     <div class="absolute -bottom-4 -right-4 text-2xl float-3">
+      💗
+     </div>
+     <div class="absolute -bottom-4 -left-4 text-xl float-1">
+      🌸
+     </div><!-- Photo placeholder with cute design -->
+     <div class="photo-frame mx-auto" style="width:240px; height:280px; background:linear-gradient(135deg,#fde8f0,#e8d5f5); display:flex; align-items:center; justify-content:center; border-radius:1rem; overflow:hidden;">
+  <img src="sad.jfif" alt="Baby photo" class="w-full h-full object-cover rounded-lg" />
+</div>
+    </div>
+    <div class="section-card mt-6 px-6 py-4 inline-block">
+     <p class="caveat text-2xl font-bold" style="color:#c4597a;">"Baby look at me emmmveryyy sad huuhu,<br>
+      don't u miss me? 😔💗"</p>
+    </div>
+   </div>
+   
+  </section><!-- ===== SECTION 4: MAKULIT BUTTONS ===== -->
+  <section id="buttons-section" class="py-16 px-4">
+   <div class="max-w-xl mx-auto text-center reveal">
+    <div class="section-card p-8">
+     <h2 class="caveat text-4xl font-bold mb-2" style="color:#c4597a;">Baby, will you bati me? 🥺</h2>
+     <p class="text-sm mb-8" style="color:#9b6b8a;">please please please 🙏</p>
+     <div id="makulit-msg" class="mb-6 min-h-8 text-lg font-bold" style="color:#c4597a;"></div>
+     <div class="flex items-center justify-center gap-6 flex-wrap" style="min-height:60px;"><button id="yes-btn" onclick="handleYes()" class="px-8 py-3 rounded-full text-white font-bold text-lg border-none cursor-pointer glow-pink" style="background:linear-gradient(135deg,#f9a8c9,#f085b0); font-family:'Nunito',sans-serif; box-shadow:0 4px 16px rgba(249,168,201,0.4);"> Yes, baby ❤️ </button>
+      <div id="no-btn-wrap" style="position:relative; display:inline-block;"><button id="no-btn" onclick="handleNo()" class="px-8 py-3 rounded-full font-bold text-lg border-none cursor-pointer" style="background:#f0e8f5; color:#9b6b8a; font-family:'Nunito',sans-serif; box-shadow:0 4px 12px rgba(196,149,106,0.15);"> No 😒 </button>
+      </div>
+     </div>
+     <div id="yes-reaction" class="hidden mt-6 animate-bounce">
+      <div class="text-5xl">
+       🥳💗🎉
+      </div>
+      <p class="caveat text-2xl font-bold mt-2" style="color:#c4597a;">YAY! Thank you baby!! 💗💗</p>
+     </div>
+    </div>
+   </div>
+
+   <audio id="bg-music" autoplay loop>
+  <source src="C:\Users\ryza1\Desktop\sorry\Be With You.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+  </section><!-- ===== SECTION 5: REASONS ===== -->
+  <section id="reasons-section" class="py-16 px-4">
+   <div class="max-w-xl mx-auto reveal">
+    <h2 class="caveat text-4xl font-bold text-center mb-2" style="color:#c4597a;">Baby, why you should bati me 💗</h2>
+    <p class="text-center text-sm mb-8" style="color:#9b6b8a;">click each one, baby 👇</p>
+    <div class="flex flex-col gap-4" id="reasons-list">
+     <div class="reason-card p-4 flex items-center gap-4" onclick="revealReason(this, 0)">
+      <div class="text-3xl flex-shrink-0">
+       💑
+      </div>
+      <div>
+       <div class="font-bold text-base" style="color:#9b6b8a;">
+        Reason #1 — Click to reveal
+       </div>
+       <div class="reason-text hidden text-base font-bold mt-1" style="color:#c4597a;">
+        Because I'm still ur baby 😞
+       </div>
+      </div>
+      <div class="ml-auto text-2xl">
+       🔒
+      </div>
+     </div>
+     <div class="reason-card p-4 flex items-center gap-4" onclick="revealReason(this, 1)">
+      <div class="text-3xl flex-shrink-0">
+       🥰
+      </div>
+      <div>
+       <div class="font-bold text-base" style="color:#9b6b8a;">
+        Reason #2 — Click to reveal
+       </div>
+       <div class="reason-text hidden text-base font-bold mt-1" style="color:#c4597a;">
+        Because I'll be extra lambing 😁
+       </div>
+      </div>
+      <div class="ml-auto text-2xl">
+       🔒
+      </div>
+     </div>
+     <div class="reason-card p-4 flex items-center gap-4" onclick="revealReason(this, 2)">
+      <div class="text-3xl flex-shrink-0">
+       🥺
+      </div>
+      <div>
+       <div class="font-bold text-base" style="color:#9b6b8a;">
+        Reason #3 — Click to reveal
+       </div>
+       <div class="reason-text hidden text-base font-bold mt-1" style="color:#c4597a;">
+        Because kawawa naman me 🥺
+       </div>
+      </div>
+      <div class="ml-auto text-2xl">
+       🔒
+      </div>
+     </div>
+     <div class="reason-card p-4 flex items-center gap-4" onclick="revealReason(this, 3)">
+      <div class="text-3xl flex-shrink-0">
+       💍
+      </div>
+      <div>
+       <div class="font-bold text-base" style="color:#9b6b8a;">
+        Reason #4 — Click to reveal
+       </div>
+       <div class="reason-text hidden text-base font-bold mt-1" style="color:#c4597a;">
+        Because I'm your wifeyy 💗
+       </div>
+      </div>
+      <div class="ml-auto text-2xl">
+       🔒
+      </div>
+     </div>
+     <div class="reason-card p-4 flex items-center gap-4" onclick="revealReason(this, 4)">
+      <div class="text-3xl flex-shrink-0">
+       💖
+      </div>
+      <div>
+       <div class="font-bold text-base" style="color:#9b6b8a;">
+        Reason #5 — Click to reveal
+       </div>
+       <div class="reason-text hidden text-base font-bold mt-1" style="color:#c4597a;">
+        Because ikaw lang naman ang baby ko 😔
+       </div>
+      </div>
+      <div class="ml-auto text-2xl">
+       🔒
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- ===== SECTION 6: MEMORIES ===== -->
+<audio id="bg-music" src="music/music.mp3" loop></audio>
+
+  <div class="max-w-xl mx-auto reveal">
+    <h2 class="caveat text-4xl font-bold text-center mb-8" style="color:#c4597a;">
+      Don't u miss me??
+    </h2>
+    <div class="section-card p-6 text-center relative">
+      <!-- Slide 0 -->
+      <div class="memory-slide active" id="slide-0">
+       <div class="relative mx-auto" style="width:260px;height:200px; border-radius:1rem; overflow:hidden; border:4px solid white; box-shadow:0 8px 24px rgba(249,168,201,0.3);">
+  <img src="m2.jfif" alt="Memory 1" class="w-full h-full object-cover rounded-lg" />
+</div>
+        <p class="caveat text-xl font-bold mt-4" style="color:#c4597a;">
+          "Photobooth💗"
+        </p>
+      </div>
+
+      <!-- Slide 1 -->
+      <div class="memory-slide" id="slide-1">
+        <div class="relative mx-auto" style="width:260px;height:200px; border-radius:1rem; overflow:hidden; border:4px solid white; box-shadow:0 8px 24px rgba(249,168,201,0.3);">
+  <img src="m1.jfif" alt="Memory 1" class="w-full h-full object-cover rounded-lg" />
+</div>
+        <p class="caveat text-xl font-bold mt-4" style="color:#c4597a;">
+          "Cafe Dates😔"
+        </p>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="memory-slide" id="slide-2">
+        <div class="relative mx-auto" style="width:260px;height:200px; border-radius:1rem; overflow:hidden; border:4px solid white; box-shadow:0 8px 24px rgba(249,168,201,0.3);">
+  <img src="m3.jfif" alt="Memory 1" class="w-full h-full object-cover rounded-lg" />
+</div>
+        <p class="caveat text-xl font-bold mt-4" style="color:#c4597a;">
+          "Check-in💗"
+        </p>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="flex items-center justify-center gap-4 mt-6">
+        <button onclick="prevSlide()" class="w-10 h-10 rounded-full border-none cursor-pointer text-lg" style="background:#fde8f0; color:#c4597a;">‹</button>
+        <div class="flex gap-2" id="slide-dots"></div>
+        <button onclick="nextSlide()" class="w-10 h-10 rounded-full border-none cursor-pointer text-lg" style="background:#fde8f0; color:#c4597a;">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+  </section><!-- ===== SECTION 7: QUIZ ===== -->
+  <section id="quiz-section" class="py-16 px-4">
+   <div class="max-w-xl mx-auto reveal">
+    <div class="section-card p-8">
+     <h2 class="caveat text-4xl font-bold text-center mb-2" style="color:#c4597a;">Baby, answer this with all ur honesty 😳</h2>
+     <p class="text-center text-sm mb-8" style="color:#9b6b8a;">be honest!! 👀</p>
+     <div class="flex flex-col gap-6" id="quiz-questions">
+      <div class="quiz-item p-4 rounded-2xl" style="background:linear-gradient(135deg,#fff0f8,#f5e6ff);">
+       <p class="font-bold mb-3" style="color:#6b3a5a;">Do you love me, baby? 💗</p>
+       <div class="flex gap-3 flex-wrap"><button class="quiz-btn" onclick="answerQuiz(this, 0)">Yes 💗</button> <button class="quiz-btn" onclick="answerQuiz(this, 0)">Yes!! 😍</button>
+       </div>
+       <div class="quiz-reaction hidden mt-3 text-2xl">
+        🥰 I knew it baby!! 💗
+       </div>
+      </div>
+      <div class="quiz-item p-4 rounded-2xl" style="background:linear-gradient(135deg,#fff0f8,#f5e6ff);">
+       <p class="font-bold mb-3" style="color:#6b3a5a;">Am I your baby? 🥺</p>
+       <div class="flex gap-3 flex-wrap"><button class="quiz-btn" onclick="answerQuiz(this, 1)">Yes 💕</button> <button class="quiz-btn" onclick="answerQuiz(this, 1)">Yes forever! 🩷</button>
+       </div>
+       <div class="quiz-reaction hidden mt-3 text-2xl">
+        😊 awww baby!! 💗
+       </div>
+      </div>
+      <div class="quiz-item p-4 rounded-2xl" style="background:linear-gradient(135deg,#fff0f8,#f5e6ff);">
+       <p class="font-bold mb-3" style="color:#6b3a5a;">Will you bati me, baby? 😌</p>
+       <div class="flex gap-3 flex-wrap"><button class="quiz-btn" onclick="answerQuiz(this, 2)">Yes 😌</button> <button class="quiz-btn" onclick="answerQuiz(this, 2)">Yes (correct 😌)</button>
+       </div>
+       <div class="quiz-reaction hidden mt-3 text-2xl">
+        🎉 YAY THANK U BABY!! 💗💗
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- ===== SECTION 8: HIDDEN SURPRISE ===== -->
+  <section id="surprise-section" class="py-16 px-4">
+   <div class="max-w-xl mx-auto text-center reveal">
+    <h2 class="caveat text-3xl font-bold mb-4" style="color:#c4597a;">baby ko click mo 'to' 👇</h2>
+    <p class="text-sm mb-6" style="color:#9b6b8a;">there's a hidden surprise for u~</p><button onclick="showSurprise()" id="surprise-btn" class="text-7xl cursor-pointer border-none bg-transparent pulse-heart inline-block"> 💝 </button>
+    <div id="surprise-content" class="surprise-content mt-6 section-card p-8">
+     <div class="text-6xl mb-4">
+      🥺💗
+     </div>
+     <p class="caveat text-3xl font-bold" style="color:#c4597a;">Baby, let's bati na 🥺💗</p>
+     <p class="mt-2 text-sm" style="color:#9b6b8a;">I miss u so much…</p><!-- Happy couple SVG -->
+     <svg width="160" height="100" viewbox="0 0 160 100" class="mx-auto mt-4 couple-svg"><circle cx="50" cy="35" r="18" fill="#fac8d8" /> <ellipse cx="50" cy="22" rx="18" ry="12" fill="#c4956a" /> <path d="M35 50 Q50 40 65 50 L67 90 H33 Z" fill="#f9a8c9" /> <ellipse cx="42" cy="43" rx="5" ry="3" fill="#f9a8c9" opacity="0.7" /> <ellipse cx="58" cy="43" rx="5" ry="3" fill="#f9a8c9" opacity="0.7" /> <path d="M44 49 Q50 54 56 49" stroke="#c47a8a" stroke-width="2" fill="none" stroke-linecap="round" /> <circle cx="110" cy="35" r="18" fill="#fac8d8" /> <ellipse cx="110" cy="22" rx="20" ry="12" fill="#8b5e3c" /> <path d="M95 50 Q110 40 125 50 L127 90 H93 Z" fill="#d4a0e8" /> <ellipse cx="102" cy="43" rx="5" ry="3" fill="#f9a8c9" opacity="0.7" /> <ellipse cx="118" cy="43" rx="5" ry="3" fill="#f9a8c9" opacity="0.7" /> <path d="M104 49 Q110 54 116 49" stroke="#c47a8a" stroke-width="2" fill="none" stroke-linecap="round" /> <text x="80" y="30" font-size="16" text-anchor="middle">
+       💗
+      </text> <path d="M65 65 Q80 60 95 65" stroke="#f9a8c9" stroke-width="4" stroke-linecap="round" />
+     </svg>
+    </div>
+   </div>
+  </section><!-- ===== SECTION 9: FINAL ===== -->
+  <section id="final-section" class="py-16 px-4">
+   <div class="max-w-xl mx-auto text-center reveal">
+    <div class="section-card p-8 md:p-12">
+     <div class="text-5xl mb-6">
+      💌
+     </div>
+     <p id="final-msg" class="text-base md:text-lg font-semibold leading-relaxed mb-8" style="color:#6b3a5a;">Baby, I love you so much. If ayaw mo ko kausap can u just say it to me directly, so I will not make kulit to u, para di ka naiirita and para di na kita kukulitin 🙂</p><button id="bati-btn" onclick="handleBati()" class="px-10 py-4 rounded-full text-white font-bold text-xl border-none cursor-pointer glow-pink" style="background:linear-gradient(135deg,#f9a8c9,#d4a0e8); font-family:'Nunito',sans-serif; box-shadow:0 8px 24px rgba(249,168,201,0.4); font-size:1.1rem;"> Okay, bati na tayo baby ❤️ </button>
+     <div id="bati-reaction" class="hidden mt-8">
+      <div class="text-6xl mb-4">
+       🎉💗🎊
+      </div>
+      <p class="caveat text-3xl font-bold mb-4" style="color:#c4597a;">YAY!! THANK U BABY!! 💗</p><!-- Happy couple hugging SVG -->
+      <svg width="200" height="140" viewbox="0 0 200 140" class="mx-auto couple-svg" id="happy-couple"><circle cx="75" cy="45" r="24" fill="#fac8d8" /> <ellipse cx="75" cy="28" rx="24" ry="15" fill="#c4956a" /> <path d="M55 65 Q75 52 95 65 L98 125 H52 Z" fill="#f9a8c9" /> <ellipse cx="63" cy="55" rx="7" ry="5" fill="#f9a8c9" opacity="0.8" /> <ellipse cx="87" cy="55" rx="7" ry="5" fill="#f9a8c9" opacity="0.8" /> <!-- Happy eyes --> <path d="M67 50 Q75 46 83 50" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round" /> <!-- Big smile --> <path d="M67 60 Q75 67 83 60" stroke="#c47a8a" stroke-width="2.5" fill="#f9c4d8" stroke-linecap="round" /> <circle cx="125" cy="45" r="24" fill="#fac8d8" /> <ellipse cx="125" cy="28" rx="26" ry="16" fill="#8b5e3c" /> <path d="M105 65 Q125 52 145 65 L148 125 H102 Z" fill="#d4a0e8" /> <ellipse cx="113" cy="55" rx="7" ry="5" fill="#f9a8c9" opacity="0.8" /> <ellipse cx="137" cy="55" rx="7" ry="5" fill="#f9a8c9" opacity="0.8" /> <path d="M117 50 Q125 46 133 50" stroke="#5a3a2a" stroke-width="2.5" fill="none" stroke-linecap="round" /> <path d="M117 60 Q125 67 133 60" stroke="#c47a8a" stroke-width="2.5" fill="#f9c4d8" stroke-linecap="round" /> <!-- Hug --> <path d="M95 80 Q100 75 105 80" stroke="#f9a8c9" stroke-width="6" stroke-linecap="round" /> <!-- Hearts everywhere --> <text x="100" y="30" font-size="20" text-anchor="middle">
+        💗
+       </text> <text x="55" y="35" font-size="14">
+        💕
+       </text> <text x="145" y="35" font-size="14">
+        💕
+       </text> <text x="30" y="70" font-size="12">
+        ✨
+       </text> <text x="165" y="70" font-size="12">
+        ✨
+       </text>
+      </svg>
+     </div>
+    </div>
+   </div>
+  </section><!-- Happy hearts overlay -->
+  <div id="happy-hearts" class="happy-hearts" style="display:none; pointer-events:none;"></div><!-- Footer -->
+  <footer class="text-center py-8 px-4" style="color:#c4956a;">
+   <p class="caveat text-2xl">Made with so much love for my baby 💗</p>
+   <p class="text-sm mt-1 opacity-60">I really am sorry, baby… 🥺</p>
+  </footer>
+  <script>
+// ===== ELEMENT SDK INIT =====
+const defaultConfig = {
+  site_title: "I'm Sorry, Baby",
+  subtitle_text: "Please bati na tayo huhuhu",
+  final_message: "Baby, I love you so much. If ayaw mo ko kausap can u just say it to me directly, so I will not make kulit u, para di ka naiirita and para di na kita kukulitin 🙂"
+};
+
+
+
+window.elementSdk && window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const t = document.getElementById('main-title');
+    const s = document.getElementById('main-subtitle');
+    const f = document.getElementById('final-msg');
+    if(t) t.textContent = (config.site_title || defaultConfig.site_title);
+    if(s) s.textContent = (config.subtitle_text || defaultConfig.subtitle_text);
+    if(f) f.textContent = (config.final_message || defaultConfig.final_message);
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [],
+    borderables: [],
+    fontEditable: undefined,
+    fontSizeable: undefined
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["site_title", config.site_title || defaultConfig.site_title],
+    ["subtitle_text", config.subtitle_text || defaultConfig.subtitle_text],
+    ["final_message", config.final_message || defaultConfig.final_message]
+  ])
+});
+
+// ===== SCROLL =====
+function scrollToLetter() {
+  document.getElementById('letter-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== NO BUTTON MAKULIT =====
+let noClickCount = 0;
+const noMessages = ["Baby naman 😭", "Please na kasi…", "Dali naaaa 😡💗", "BABY 😭💗", "PLEASEEEE 🥺", "Okay sige… 🥺 (pero please na)"];
+function handleNo() {
+  noClickCount++;
+  const btn = document.getElementById('no-btn-wrap');
+  const msg = document.getElementById('makulit-msg');
+  // Move button randomly
+  const x = Math.random() > 0.5 ? (Math.random() * 150 + 30) : -(Math.random() * 150 + 30);
+  const y = Math.random() > 0.5 ? (Math.random() * 60 + 20) : -(Math.random() * 60 + 20);
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+  btn.style.transition = 'transform 0.3s cubic-bezier(0.68,-0.55,0.27,1.55)';
+  msg.textContent = noMessages[(noClickCount - 1) % noMessages.length];
+  msg.style.animation = 'none';
+  setTimeout(() => { msg.style.animation = 'fadeInUp 0.4s ease'; }, 10);
+}
+function handleYes() {
+  document.getElementById('makulit-msg').textContent = '';
+  document.getElementById('no-btn-wrap').style.transform = '';
+  document.getElementById('yes-reaction').classList.remove('hidden');
+  document.getElementById('yes-btn').disabled = true;
+  spawnFloatingHearts(10);
+}
+
+// ===== REASONS =====
+function revealReason(el, idx) {
+  el.classList.add('revealed');
+  const text = el.querySelector('.reason-text');
+  const lock = el.querySelector('.ml-auto');
+  text.classList.remove('hidden');
+  text.style.animation = 'pop-in 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards';
+  lock.textContent = '✅';
+}
+
+// ===== MEMORY SLIDER =====
+let currentSlide = 0;
+const totalSlides = 3;
+function buildDots() {
+  const d = document.getElementById('slide-dots');
+  d.innerHTML = '';
+  for(let i=0;i<totalSlides;i++){
+    const dot = document.createElement('button');
+    dot.style.cssText = `width:10px;height:10px;border-radius:50%;border:none;cursor:pointer;transition:all 0.3s;background:${i===currentSlide?'#f9a8c9':'#f5e6d3'}`;
+    dot.onclick = () => goToSlide(i);
+    d.appendChild(dot);
+  }
+}
+function goToSlide(n) {
+  document.getElementById('slide-'+currentSlide).classList.remove('active');
+  currentSlide = (n + totalSlides) % totalSlides;
+  document.getElementById('slide-'+currentSlide).classList.add('active');
+  buildDots();
+}
+function nextSlide() { goToSlide(currentSlide + 1); }
+function prevSlide() { goToSlide(currentSlide - 1); }
+buildDots();
+
+// ===== QUIZ =====
+function answerQuiz(btn, qIdx) {
+  const items = document.querySelectorAll('.quiz-item');
+  const item = items[qIdx];
+  item.querySelectorAll('.quiz-btn').forEach(b => { b.classList.add('answered'); b.disabled = true; });
+  item.querySelector('.quiz-reaction').classList.remove('hidden');
+  item.querySelector('.quiz-reaction').style.animation = 'pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards';
+}
+
+// ===== SURPRISE =====
+function showSurprise() {
+  const c = document.getElementById('surprise-content');
+  c.classList.add('show');
+  document.getElementById('surprise-btn').style.display = 'none';
+  spawnFloatingHearts(8);
+}
+
+// ===== BATI BUTTON =====
+function handleBati() {
+  document.getElementById('bati-reaction').classList.remove('hidden');
+  document.getElementById('bati-btn').disabled = true;
+  document.getElementById('bati-btn').style.opacity = '0.6';
+  spawnFloatingHearts(25);
+  setTimeout(() => spawnFloatingHearts(25), 800);
+  setTimeout(() => spawnFloatingHearts(20), 1600);
+}
+
+// ===== FLOATING HEARTS =====
+function spawnFloatingHearts(n) {
+  const container = document.getElementById('happy-hearts');
+  container.style.display = 'block';
+  const emojis = ['💗','💕','🩷','💖','💝','💞','✨','🌸','💫'];
+  for(let i=0;i<n;i++){
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'falling-heart';
+      h.style.left = Math.random()*95+'%';
+      h.style.top = Math.random()*100+'%';
+      h.style.fontSize = (1.5+Math.random()*2)+'rem';
+      h.style.animationDuration = (2+Math.random()*2)+'s';
+      h.style.animationDelay = Math.random()*0.5+'s';
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      container.appendChild(h);
+      setTimeout(() => h.remove(), 4000);
+    }, i * 80);
+  }
+}
+
+// ===== SCROLL REVEAL =====
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+
+// ===== CHAT POPUPS =====
+const chatMessages = [
+  { text: "Baby…", delay: 3000 },
+  { text: "I miss you 😔", delay: 8000 },
+  { text: "Please don't tiis me po 🥺", delay: 15000 },
+  { text: "I love you, baby 💗", delay: 22000 },
+  { text: "Baby naman 😭", delay: 30000 },
+  { text: "Are u reading this? 🥺", delay: 40000 },
+];
+chatMessages.forEach(({text, delay}) => {
+  setTimeout(() => {
+    const popup = document.createElement('div');
+    popup.className = 'chat-popup';
+    popup.innerHTML = `
+      <div style="background:white; border:1.5px solid rgba(249,168,201,0.5); border-radius:18px 18px 18px 4px; padding:10px 14px; box-shadow:0 4px 16px rgba(249,168,201,0.25); max-width:200px;">
+        <div style="font-size:0.75rem; color:#9b6b8a; font-weight:600; margin-bottom:2px;">baby 💗</div>
+        <div style="font-size:0.9rem; font-weight:700; color:#6b3a5a;">${text}</div>
+      </div>
+    `;
+    const container = document.getElementById('chat-popups');
+    container.appendChild(popup);
+    setTimeout(() => {
+      popup.style.transition = 'all 0.4s ease';
+      popup.style.opacity = '0';
+      popup.style.transform = 'translateX(-30px)';
+      setTimeout(() => popup.remove(), 400);
+    }, 4000);
+  }, delay);
+});
+
+// ===== LUCIDE =====
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9dedef5af6e4ce32',t:'MTc3MzkzODU5NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<script> music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicToggle");
+
+// autoplay after first click anywhere
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+
+// toggle button
+btn.addEventListener("click", () => {
+  if (music.paused) {
+    music.play();
+    btn.innerHTML = "💗";
+  } else {
+    music.pause();
+    btn.innerHTML = "🔇";
+  }
+});</script>
+</body>
+</html>
